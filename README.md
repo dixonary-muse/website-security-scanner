@@ -19,3 +19,9 @@ A bilingual (Chinese / English) passive website security scanner. Enter a URL to
 - This is a passive, header-only scan, not a penetration test. Only scan sites you own or are authorised to test.
 - 公開版經第三方 API（[api.hackertarget.com](https://api.hackertarget.com)）攞取 headers，輸入嘅網址會送去該 API；免費額度約每日 50 次（以訪客 IP 計）。佢查唔到頁面內容（mixed content、表單、SRI、疑似密鑰、meta CSP）。
 - The public version fetches headers via a third-party API ([api.hackertarget.com](https://api.hackertarget.com)); the URL you enter is sent to that API. The free quota is about 50 scans per day per visitor IP. It cannot check page content (mixed content, forms, SRI, suspected secrets, meta CSP).
+
+## 技術 / Tech
+
+檔案結構：`index.html` + `assets/style.css` + `assets/app.js` + `assets/images/`，瀏覽器會平行載入，經 GitHub Pages 發布，純瀏覽器運行。
+
+File structure: `index.html` + `assets/style.css` + `assets/app.js` + `assets/images/`, loaded in parallel by the browser. Hosted on GitHub Pages, running entirely in the browser.
