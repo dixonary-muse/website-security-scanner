@@ -9,6 +9,7 @@ A bilingual (Chinese / English) passive website security scanner. Enter a URL to
 ## 功能 / Features
 
 - 中文 / English 全介面切換 / Full Chinese–English UI toggle
+- 字體大小小／中／大切換，選擇會記住 / Font size small / medium / large toggle, remembered
 - 預設快速掃描三個網站 / Preset quick scans for three sites
 - 報告匯出：HTML、Markdown、文字 TXT、JSON、CSV（匯出＋複製）/ Report export in five formats (export + copy)
 - 掃描歷史存喺自己瀏覽器（localStorage），唔上載 / Scan history stays in your browser (localStorage), never uploaded
