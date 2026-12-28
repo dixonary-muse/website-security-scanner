@@ -1510,3 +1510,10 @@ render();
   document.body.appendChild(control);
   apply(saved);
 })();
+
+/* PWA (GitHub version): installable + offline shell cache. */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
