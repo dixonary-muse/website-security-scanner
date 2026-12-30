@@ -3,13 +3,13 @@
    shell only so the installed PWA opens offline; cross-origin requests
    (api.hackertarget.com scan calls) are network-only, so scan results
    are never cached or stale. Cache name and ?v= queries bump together. */
-var CACHE = "website-security-scanner-v20261228a";
+var CACHE = "website-security-scanner-v20261230a";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/style.css?v=20261228a",
-  "./assets/app.js?v=20261228a",
+  "./assets/style.css?v=20261230a",
+  "./assets/app.js?v=20261230a",
   "./assets/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
