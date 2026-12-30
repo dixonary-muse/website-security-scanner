@@ -1106,7 +1106,7 @@ function render() {
   }).join("");
 
   document.getElementById("app").innerHTML =
-    '<div class="toprow"><p class="apptitle">' + esc(t.title) + "</p>" +
+    '<div class="toprow"><p class="apptitle">' + esc(t.title) + ' <span class="version">v20261230a</span></p>' +
     '<div class="langtoggle" role="group" aria-label="Language / 語言">' +
     '<button type="button" data-action="lang" data-lang="zh" aria-pressed="' + (state.lang === "zh") + '">中文</button>' +
     '<button type="button" data-action="lang" data-lang="en" aria-pressed="' + (state.lang === "en") + '">English</button>' +

@@ -38,6 +38,7 @@
         color: var(--text);
         font-family: system-ui, -apple-system, "PingFang TC", "PingFang HK",
           "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        padding-top: env(safe-area-inset-top, 0px);
         padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
@@ -46,6 +47,7 @@
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
       .wrap { max-width: 48rem; margin: 0 auto; padding: 0 1rem 8rem; }
       .toprow { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; }
+      .version { color: var(--dim); font-size: .72rem; white-space: nowrap; }
       .apptitle { font-size: 1rem; font-weight: 600; margin: 0; }
       .langtoggle { display: flex; overflow: hidden; border-radius: 999px; border: 1px solid var(--border); flex-shrink: 0; }
       .langtoggle button { padding: 0 1rem; font-size: 0.875rem; font-weight: 500; background: var(--surface); color: var(--dim); }
