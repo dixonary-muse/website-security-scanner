@@ -22,7 +22,7 @@ var UI = {
     scanning: "掃描緊…",
     scanningHint: "正在經 api.hackertarget.com 讀取 headers…",
     presets: "快速掃描",
-    privacy: "私隱說明：你輸入嘅 URL 會傳送去第三方服務 api.hackertarget.com，由佢讀取該網站嘅回應 headers。呢個 app 本身冇伺服器，唔會儲存任何資料；掃描歷史只存喺你部裝置嘅瀏覽器。",
+    privacy: "私隱說明：你輸入嘅 URL 會傳送去第三方服務 api.hackertarget.com，由佢讀取該網站嘅回應 headers。呢個 app 本身冇伺服器，唔會儲存任何資料；掃描歷史只存喺你部裝置嘅瀏覽器；語言同字體選擇會同其他 Dixonary GitHub 小工具共用。",
     limits: "公開版限制：只檢查回應 headers（經第三方 API，每個 IP 每日約 50 次免費額度，一次掃描用 2 次）。佢睇唔到頁面內容，所以唔檢查 mixed content、登入表單、SRI、HTML 內密鑰同 meta CSP——Muse 入面嘅完整版先有呢啲檢查。呢個係被動式掃描，唔係 penetration test：睇唔到登入邏輯、權限、後端漏洞。分數只反映常見 headers 設定有冇做足。",
     needUrl: "請先輸入網站 URL。",
     needAuth: "掃描前請先勾選授權確認。",
@@ -92,7 +92,7 @@ var UI = {
     scanning: "Scanning…",
     scanningHint: "Reading headers via api.hackertarget.com…",
     presets: "Quick scan",
-    privacy: "Privacy: the URL you enter is sent to the third-party service api.hackertarget.com, which fetches that site's response headers. This app has no server and stores nothing; scan history is kept only in your browser on this device.",
+    privacy: "Privacy: the URL you enter is sent to the third-party service api.hackertarget.com, which fetches that site's response headers. This app has no server and stores nothing; scan history is kept only in your browser on this device; language and font-size choices are shared with the other Dixonary GitHub mini apps.",
     limits: "Public-version limits: response headers only (via a third-party API with a free quota of about 50 calls per day per IP; one scan uses 2). It cannot see page content, so it does not check mixed content, login forms, SRI, secrets in HTML, or meta CSP — the full version inside Muse does those. This is a passive scan, not a penetration test: it cannot see login logic, authorization, or backend vulnerabilities. The score only reflects common header settings.",
     needUrl: "Please enter a website URL first.",
     needAuth: "Please tick the authorization box before scanning.",
@@ -218,8 +218,13 @@ function esc(s) {
 }
 
 function loadLang() {
-  try { return localStorage.getItem("scanner-lang") === "en" ? "en" : "zh"; }
-  catch (e) { return "zh"; }
+  try {
+    var shared = localStorage.getItem("dixonary-lang");
+    var resolved = (shared === "en" || shared === "zh") ? shared
+      : (localStorage.getItem("scanner-lang") === "en" ? "en" : "zh");
+    localStorage.setItem("dixonary-lang", resolved);
+    return resolved;
+  } catch (e) { return "zh"; }
 }
 
 function formatBytes(n) {
@@ -1106,7 +1111,7 @@ function render() {
   }).join("");
 
   document.getElementById("app").innerHTML =
-    '<div class="toprow"><p class="apptitle">' + esc(t.title) + ' <span class="version">v20261230a</span></p>' +
+    '<div class="toprow"><p class="apptitle">' + esc(t.title) + ' <span class="version">v20270101a</span></p>' +
     '<div class="langtoggle" role="group" aria-label="Language / 語言">' +
     '<button type="button" data-action="lang" data-lang="zh" aria-pressed="' + (state.lang === "zh") + '">中文</button>' +
     '<button type="button" data-action="lang" data-lang="en" aria-pressed="' + (state.lang === "en") + '">English</button>' +
@@ -1144,7 +1149,7 @@ function render() {
 
 function switchLang(next) {
   state.lang = next;
-  try { localStorage.setItem("scanner-lang", next); } catch (e) { /* session only */ }
+  try { localStorage.setItem("dixonary-lang", next); localStorage.setItem("scanner-lang", next); } catch (e) { /* session only */ }
   render();
 }
 
@@ -1489,7 +1494,11 @@ render();
     return size;
   }
   var saved=null;
-  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  try{
+    var shared={s:"small",m:"medium",l:"large"}[localStorage.getItem("dixonary-font-size")];
+    saved=shared || localStorage.getItem(KEY) || "medium";
+    localStorage.setItem("dixonary-font-size",{small:"s",medium:"m",large:"l"}[saved] || "m");
+  }catch(e){}
   var control=document.createElement("div");
   control.className="font-size-control";
   control.setAttribute("role","group");
@@ -1503,7 +1512,10 @@ render();
     b.setAttribute("aria-label","字體"+item[1]+" Font size "+item[2].toLowerCase());
     b.addEventListener("click",function(){
       apply(item[0]);
-      try{ localStorage.setItem(KEY,item[0]); }catch(e){}
+      try{
+        localStorage.setItem("dixonary-font-size",{small:"s",medium:"m",large:"l"}[item[0]]);
+        localStorage.setItem(KEY,item[0]);
+      }catch(e){}
     });
     control.appendChild(b);
   });
